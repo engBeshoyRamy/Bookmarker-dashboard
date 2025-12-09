@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmarker - Save Your Favorite Sites</title>
+    <meta name="description" content="Organize and manage your favorite websites with Bookmarker" />
+    
+    <!-- ===== Favicon ===== -->
+    <link rel="icon" href="./images/bookmark.png" />
+    
+    <!-- ===== Font Awesome Icon Library ===== -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    
+    <!-- ===== Bootstrap Framework ===== -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    
+    <!-- ===== Main Style sheet ===== -->
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <!-- Main Interface (Add Bookmark Page) -->
+    <main class="interface min-vh-100 py-5 position-relative" id="addBookmarkPage">
+      <div class="container">
+        <!-- Hero Section -->
+        <header class="text-center mb-5 animate-fade-in">
+          <div class="logo-wrapper mb-3">
+            <i class="fa-solid fa-bookmark logo-icon"></i>
+          </div>
+          <h1 class="display-4 fw-bold mb-2 gradient-text">Bookmarker</h1>
+          <p class="lead text-muted">Organize your favorite websites in one place</p>
+        </header>
+
+        <!-- Bookmark Form Card -->
+        <div class="bookmark-card mx-auto animate-slide-up">
+          <div class="card-glow"></div>
+          <div class="card shadow-lg border-0 overflow-hidden">
+            <div class="card-header bg-gradient text-white py-4">
+              <h2 class="h4 mb-0 d-flex align-items-center justify-content-center gap-2">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Add New Bookmark</span>
+                <i class="fa-solid fa-bookmark"></i>
+              </h2>
+            </div>
+            
+            <div class="card-body p-4 p-md-5">
+              <form id="bookmarkForm" class="needs-validation" novalidate>
+                <!-- Site Name Input -->
+                <div class="form-group mb-4 animate-fade-in" style="animation-delay: 0.1s">
+                  <label for="bookmarkName" class="form-label fw-semibold mb-2 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-primary"></i>
+                    <span>Site Name</span>
+                  </label>
+                  <div class="input-wrapper">
+                    <input
+                      type="text"
+                      class="form-control form-control-lg"
+                      id="bookmarkName"
+                      placeholder="e.g., Google, GitHub, YouTube"
+                      required
+                      autocomplete="off"
+                    />
+                    <div class="input-focus-border"></div>
+                  </div>
+                  <div class="form-text">Enter a memorable name for your bookmark</div>
+                </div>
+
+                <!-- Site URL Input -->
+                <div class="form-group mb-4 animate-fade-in" style="animation-delay: 0.2s">
+                  <label for="bookmarkURL" class="form-label fw-semibold mb-2 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-link text-primary"></i>
+                    <span>Site URL</span>
+                  </label>
+                  <div class="input-wrapper">
+                    <input
+                      type="url"
+                      class="form-control form-control-lg"
+                      id="bookmarkURL"
+                      placeholder="https://example.com"
+                      required
+                      autocomplete="off"
+                    />
+                    <div class="input-focus-border"></div>
+                  </div>
+                  <div class="form-text">Include the full URL with https://</div>
+                </div>
+
+                <!-- Buttons Row -->
+                <div class="d-flex flex-column flex-md-row gap-3 animate-fade-in" style="animation-delay: 0.3s">
+                  <!-- Submit Button -->
+                  <button type="button" class="btn btn-submit btn-lg flex-fill px-4 py-3 position-relative overflow-hidden" id="submitBtn">
+                    <span class="btn-text">
+                      <i class="fa-solid fa-plus me-2"></i>
+                      Add Bookmark
+                    </span>
+                    <span class="btn-ripple"></span>
+                  </button>
+
+                  <!-- View Bookmarks Button -->
+                  <button type="button" class="btn btn-view-bookmarks btn-lg flex-fill px-4 py-3" id="viewBookmarksBtn">
+                    <i class="fa-solid fa-list me-2"></i>
+                    Your Bookmarks
+                    <span class="badge-count ms-2" id="bookmarkCountBadge">0</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer-section mt-5 pt-4">
+        <div class="container">
+          <div class="footer-content text-center">
+            <div class="footer-divider mb-4"></div>
+            <p class="copyright-text mb-2">
+              <i class="fa-solid fa-code me-2"></i>
+              Designed & Developed by
+            </p>
+            <h3 class="developer-name mb-3">
+              <i class="fa-solid fa-user-tie me-2"></i>
+              Eng. Beshoy Ramy
+            </h3>
+            <p class="rights-text mb-3">
+              <i class="fa-solid fa-copyright me-2"></i>
+              <span id="currentYear"></span> All Rights Reserved
+            </p>
+            <div class="footer-links">
+              <a href="https://github.com/engBeshoyRamy" target="_blank" class="footer-link" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/beshoy-ramy-851911338/" target="_blank" class="footer-link" title="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+              </a>
+              <a href="https://mail.google.com/mail/" target="_blank" class="footer-link" title="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Validation Alert Modal -->
+      <div
+        id="layerAlert"
+        class="modal-overlay position-fixed start-0 top-0 w-100 h-100 d-flex justify-content-center align-items-center d-none"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="alertTitle"
+      >
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="alert-box bg-white rounded-4 shadow-xl position-relative animate-modal">
+          <!-- Alert Header -->
+          <header class="alert-header p-4 pb-3 d-flex justify-content-between align-items-start border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <div class="alert-icon">
+                <i class="fa-solid fa-circle-exclamation text-warning fs-3"></i>
+              </div>
+              <h3 id="alertTitle" class="h5 mb-0 fw-bold">Validation Error</h3>
+            </div>
+            <button 
+              class="btn-close-modal" 
+              id="closeBtn" 
+              aria-label="Close alert"
+              type="button"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </header>
+
+          <!-- Alert Body -->
+          <div class="alert-body p-4">
+            <p class="mb-3 text-muted">
+              <i class="fa-solid fa-info-circle me-2"></i>
+              Please check the following requirements:
+            </p>
+            <ul class="rules-list list-unstyled mb-0">
+              <li class="rule-item mb-3 d-flex align-items-start gap-3">
+                <div class="rule-icon">
+                  <i class="fa-solid fa-check-circle text-success"></i>
+                </div>
+                <span><strong>Site name</strong> must contain at least 3 characters</span>
+              </li>
+              <li class="rule-item d-flex align-items-start gap-3">
+                <div class="rule-icon">
+                  <i class="fa-solid fa-check-circle text-success"></i>
+                </div>
+                <span><strong>Site URL</strong> must be a valid URL (include https://)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Alert Footer -->
+          <footer class="alert-footer p-4 pt-3 border-top text-end">
+            <button class="btn btn-primary px-4" id="closeBtn2">
+              <i class="fa-solid fa-check me-2"></i>
+              Got it
+            </button>
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bookmarks View Page (Hidden by default) -->
+    <div class="bookmarks-page min-vh-100 py-5 position-relative d-none" id="bookmarksPage">
+      <div class="container">
+        <!-- Header -->
+        <header class="text-center mb-5 animate-fade-in">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <button class="btn btn-back" id="backBtn">
+              <i class="fa-solid fa-arrow-left me-2"></i>
+              Back
+            </button>
+            <div class="logo-wrapper-small">
+              <i class="fa-solid fa-bookmark logo-icon-small"></i>
+            </div>
+            <div style="width: 100px;"></div> <!-- Spacer for centering -->
+          </div>
+          <h1 class="display-5 fw-bold mb-2 gradient-text">Your Bookmarks</h1>
+          <p class="lead text-muted">Manage and visit your saved websites</p>
+        </header>
+
+        <!-- Bookmarks Table -->
+        <div class="table-wrapper animate-slide-up">
+          <div class="card shadow-lg border-0">
+            <div class="card-header bg-light border-0 py-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0 fw-semibold">
+                  <i class="fa-solid fa-list me-2 text-primary"></i>
+                  All Bookmarks
+                </h3>
+                <span class="badge bg-primary" id="totalBookmarks">0 Total</span>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="text-center py-3" style="width: 80px">#</th>
+                      <th class="py-3">Website Name</th>
+                      <th class="text-center py-3" style="width: 120px">Visit</th>
+                      <th class="text-center py-3" style="width: 120px">Delete</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tableContent">
+                    <!-- Bookmarks will be inserted here dynamically -->
+                  </tbody>
+                </table>
+              </div>
+              
+              <!-- Empty State -->
+              <div id="emptyState" class="text-center py-5 d-none">
+                <div class="empty-icon mb-3">
+                  <i class="fa-solid fa-bookmark fs-1 text-muted"></i>
+                </div>
+                <h4 class="text-muted">No bookmarks yet</h4>
+                <p class="text-muted mb-4">Start by adding your first bookmark</p>
+                <button class="btn btn-primary" id="addFirstBookmarkBtn">
+                  <i class="fa-solid fa-plus me-2"></i>
+                  Add Bookmark
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer-section mt-5 pt-4">
+          <div class="container">
+            <div class="footer-content text-center">
+              <div class="footer-divider mb-4"></div>
+              <p class="copyright-text mb-2">
+                <i class="fa-solid fa-code me-2"></i>
+                Designed & Developed by
+              </p>
+              <h3 class="developer-name mb-3">
+                <i class="fa-solid fa-user-tie me-2"></i>
+                Eng. Beshoy Ramy
+              </h3>
+              <p class="rights-text mb-3">
+                <i class="fa-solid fa-copyright me-2"></i>
+                <span id="currentYear2"></span> All Rights Reserved
+              </p>
+              <div class="footer-links">
+                <a href="https://github.com/engBeshoyRamy" target="_blank" class="footer-link" title="GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/beshoy-ramy-851911338/" target="_blank" class="footer-link" title="LinkedIn">
+                  <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="https://mail.google.com/mail/" target="_blank" class="footer-link" title="Email">
+                  <i class="fa-solid fa-envelope"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./js/index.js"></script>
+  </body>
+</html>
